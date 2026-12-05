@@ -1,0 +1,14 @@
+{
+  "version": "0.3.9",
+  "build_number": 43,
+  "apk_url": "https://github.com/tfarrag2000/mawaidy/releases/download/v0.3.9/mawaidy-v0.3.9-arm64-v8a.apk",
+  "latest_apk_url": "https://github.com/tfarrag2000/mawaidy/releases/download/v0.3.9/mawaidy-v0.3.9-arm64-v8a.apk",
+  "apk_sha256": "ec7db1fef666bbe1f15042a983e98bd3aa4ba13d22bcbf0c4e5b6a7e4864308a",
+  "web_url": "https://mawaidy.tfarrag.com/pwa/",
+  "release_url": "https://github.com/tfarrag2000/mawaidy-src/releases/tag/v0.3.9",
+  "date": "2026-12-05",
+  "priority": "normal",
+  "min_supported_build": 35,
+  "notes_ar": "تأكيد الوصول وتأجيل رقمين بالرابط أو رمز الحجز دون حساب، وإضافة مالك آخر للعيادة من «الفريق والصلاحيات»، ورابط تحميل البرنامج للموظف الجديد صار من Google Play.",
+  "notes_en": "Confirm arrival and postpone two places from the booking link or code without an account, add another clinic owner from «Team & Permissions», and new staff now get the app from Google Play."
+}
