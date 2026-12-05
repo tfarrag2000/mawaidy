@@ -1,0 +1,14 @@
+{
+  "version": "0.3.8",
+  "build_number": 42,
+  "apk_url": "https://github.com/tfarrag2000/mawaidy/releases/download/v0.3.8/mawaidy-v0.3.8-arm64-v8a.apk",
+  "latest_apk_url": "https://github.com/tfarrag2000/mawaidy/releases/download/v0.3.8/mawaidy-v0.3.8-arm64-v8a.apk",
+  "apk_sha256": "f28cb1d030b2dd704c948d3ab92cf4747a7f0d93677969cfcb8caa69ecd78f23",
+  "web_url": "https://mawaidy.tfarrag.com/pwa/",
+  "release_url": "https://github.com/tfarrag2000/mawaidy-src/releases/tag/v0.3.8",
+  "date": "2026-12-05",
+  "priority": "silent",
+  "min_supported_build": 35,
+  "notes_ar": "تحسين ثبات قائمة الانتظار عند ضعف الاتصال بالإنترنت: تبقى القائمة المعروضة كما هي حتى يعود الاتصال، دون ظهور بيانات ناقصة.",
+  "notes_en": "A steadier waiting list on a weak internet connection: the list on screen stays as it is until the connection returns, with no incomplete data."
+}
