@@ -1,0 +1,6 @@
+# Search engines: list the site's pages, not the web app, test bookings or downloads.
+User-agent: *
+Disallow: /pwa/
+Disallow: /*.apk$
+Disallow: /latest.json
+Disallow: /SHA256SUMS.txt
