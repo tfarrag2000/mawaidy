@@ -1,0 +1,1 @@
+ec7db1fef666bbe1f15042a983e98bd3aa4ba13d22bcbf0c4e5b6a7e4864308a  mawaidy-v0.3.9-arm64-v8a.apk

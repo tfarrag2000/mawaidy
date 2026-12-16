@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تحميل مواعيدي | Get Mawaidy</title>
+  <link rel="icon" type="image/png" href="../app-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!--
+    The one address the app sends and the QR codes open (<site>/get/).
+    It picks the right place for the phone, so moving from the Google Play
+    test to the public listing is an edit here, with no new app release.
+
+    To go public on Google Play: set PLAY_PUBLIC = true (the store link is
+    used and the testing notes disappear) and, if wanted, SHOW_APK = false.
+  -->
+  <script>
+    var PLAY_PUBLIC = false;
+    var PLAY_TEST_URL = 'https://play.google.com/apps/testing/com.mawaidy.app.mawaidy';
+    var PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mawaidy.app.mawaidy';
+    // Optional: the Google Group testers join first (Play Console → Closed
+    // testing → Testers). Leave empty when testers are added by e-mail.
+    var TESTERS_GROUP_URL = '';
+    var SHOW_APK = true;
+  </script>
+  <style>
+    :root { --bg:#071312; --card:rgba(14,31,30,.86); --border:#1C3A37; --mint:#2DD4BF; --emerald:#10B981; --text:#F0FDF9; --muted:#94B8B3; --amber:#FBBF24; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Cairo',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; min-height:100vh; display:flex; justify-content:center; padding:32px 16px; }
+    main { width:100%; max-width:520px; }
+    header { text-align:center; margin-bottom:24px; }
+    header img { width:72px; height:72px; border-radius:18px; }
+    h1 { font-size:26px; margin-top:8px; }
+    .sub { color:var(--muted); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; margin-bottom:16px; }
+    .card h2 { font-size:18px; margin-bottom:6px; }
+    .card p, .card li { color:var(--muted); font-size:15px; }
+    .card ol { padding-inline-start:20px; margin:8px 0 14px; }
+    .btn { display:flex; align-items:center; justify-content:center; min-height:52px; border-radius:14px; font-weight:700; font-size:16px; text-decoration:none; margin-top:10px; }
+    .btn-primary { background:linear-gradient(135deg,var(--emerald),var(--mint)); color:#04211d; }
+    .btn-secondary { border:1px solid var(--border); color:var(--text); }
+    .note { border-inline-start:3px solid var(--amber); padding-inline-start:12px; margin-top:12px; }
+    .small { display:block; text-align:center; margin-top:14px; color:var(--muted); font-size:14px; }
+    .small a { color:var(--mint); }
+    .en { direction:ltr; text-align:left; font-size:14px; color:var(--muted); margin-top:20px; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../app-icon.png" alt="">
+    <h1>مواعيدي</h1>
+    <p class="sub">اختر طريقة فتح البرنامج على جهازك</p>
+  </header>
+
+  <section class="card" id="android">
+    <h2>تطبيق الأندرويد من Google Play</h2>
+    <div id="testSteps">
+      <p>التطبيق حالياً في مرحلة الاختبار على Google Play:</p>
+      <ol>
+        <li id="groupStep" hidden>انضم لمجموعة المختبِرين: <a id="groupLink" href="#" style="color:var(--mint)">من هنا</a>.</li>
+        <li>اضغط الزرار، وادخل بحساب Google اللي على موبايلك، واختر «أصبح مختبِراً» (Become a tester).</li>
+        <li>بعدها اضغط «تنزيل من Google Play» وثبّت التطبيق.</li>
+      </ol>
+    </div>
+    <a class="btn btn-primary" id="playBtn" href="#" rel="noopener">حمّل التطبيق من Google Play</a>
+    <p class="note" id="testNote">لو ظهرلك إن الاختبار غير متاح لحسابك، ابعت بريد Gmail بتاعك لإدارة مواعيدي عشان تتضاف، أو افتح نسخة المتصفح تحت لحد كده.</p>
+    <p class="note">لو عندك نسخة مثبّتة من الموقع قبل كده، امسحها الأول، وبعدين ثبّت نسخة Google Play.</p>
+  </section>
+
+  <section class="card" id="web">
+    <h2>من المتصفح (آيفون أو كمبيوتر أو أي موبايل)</h2>
+    <p>نفس البرنامج من غير تثبيت. على الآيفون تقدر تضيفه للشاشة الرئيسية من زرار المشاركة.</p>
+    <a class="btn btn-secondary" id="webBtn" href="../pwa/">افتح البرنامج في المتصفح</a>
+  </section>
+
+  <p class="small" id="apkLine">مش قادر تستخدم Google Play؟ <a href="../mawaidy-latest.apk" download>تحميل مباشر للأندرويد (APK)</a></p>
+
+  <p class="en">Android: install Mawaidy from Google Play (during the test, tap “Become a tester” first). iPhone or computer: open the web app. If you installed the app from this website before, uninstall it first.</p>
+</main>
+<script>
+  (function () {
+    var play = document.getElementById('playBtn');
+    play.href = PLAY_PUBLIC ? PLAY_STORE_URL : PLAY_TEST_URL;
+    if (PLAY_PUBLIC) {
+      document.getElementById('testSteps').hidden = true;
+      document.getElementById('testNote').hidden = true;
+    }
+    if (TESTERS_GROUP_URL && !PLAY_PUBLIC) {
+      document.getElementById('groupLink').href = TESTERS_GROUP_URL;
+      document.getElementById('groupStep').hidden = false;
+    }
+    document.getElementById('apkLine').hidden = !SHOW_APK;
+    // iPhone/iPad and computers: the web app comes first.
+    var ua = navigator.userAgent || '';
+    if (!/Android/i.test(ua)) {
+      var main = document.querySelector('main');
+      main.insertBefore(document.getElementById('web'), document.getElementById('android'));
+      document.getElementById('webBtn').className = 'btn btn-primary';
+      play.className = 'btn btn-secondary';
+    }
+  })();
+</script>
+</body>
+</html>
